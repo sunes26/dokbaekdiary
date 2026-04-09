@@ -23,6 +23,7 @@ import { initPurchases } from './src/services/purchaseService';
 import { preloadInterstitial, preloadRewarded } from './src/services/adService';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import { AdUnlockProvider } from './src/contexts/AdUnlockContext';
+import { AlertProvider } from './src/contexts/AlertContext';
 import { COLORS } from './src/constants/theme';
 import { logWarn } from './src/utils/logger';
 import { STORAGE_KEYS } from './src/constants/storageKeys';
@@ -146,9 +147,10 @@ export default function App() {
   return (
     <SafeAreaProvider onLayout={onLayoutRootView}>
       <ErrorBoundary>
-        <UserProvider>
-          <PremiumProvider>
-            <AdUnlockProvider>
+        <AlertProvider>
+          <UserProvider>
+            <PremiumProvider>
+              <AdUnlockProvider>
               <StatusBar style="dark" />
               {isSyncing ? (
                 // 0. 데이터 복원 중 → 로딩 화면
@@ -168,9 +170,10 @@ export default function App() {
                   <AppNavigator />
                 </NavigationContainer>
               )}
-            </AdUnlockProvider>
-          </PremiumProvider>
-        </UserProvider>
+              </AdUnlockProvider>
+            </PremiumProvider>
+          </UserProvider>
+        </AlertProvider>
       </ErrorBoundary>
     </SafeAreaProvider>
   );

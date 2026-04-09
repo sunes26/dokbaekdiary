@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  Alert,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
@@ -19,6 +18,7 @@ import {
 } from '@react-native-google-signin/google-signin';
 import Constants from 'expo-constants';
 import { COLORS } from '../constants/theme';
+import { useAlert } from '../contexts/AlertContext';
 import {
   signInWithEmail,
   signUpWithEmail,
@@ -30,6 +30,7 @@ interface LoginScreenProps {
 }
 
 export default function LoginScreen({ onLoginSuccess }: LoginScreenProps) {
+  const { showAlert } = useAlert();
   const [isLoginMode, setIsLoginMode] = useState(true);
 
   useEffect(() => {
@@ -45,15 +46,15 @@ export default function LoginScreen({ onLoginSuccess }: LoginScreenProps) {
 
   async function handleEmailAuth() {
     if (!email.trim() || !password.trim()) {
-      Alert.alert('입력 오류', '이메일과 비밀번호를 입력해주세요.');
+      showAlert({ title: '입력 오류', message: '이메일과 비밀번호를 입력해주세요.' });
       return;
     }
     if (!isLoginMode && !name.trim()) {
-      Alert.alert('입력 오류', '이름을 입력해주세요.');
+      showAlert({ title: '입력 오류', message: '이름을 입력해주세요.' });
       return;
     }
     if (password.length < 6) {
-      Alert.alert('입력 오류', '비밀번호는 6자 이상이어야 합니다.');
+      showAlert({ title: '입력 오류', message: '비밀번호는 6자 이상이어야 합니다.' });
       return;
     }
 
@@ -81,7 +82,7 @@ export default function LoginScreen({ onLoginSuccess }: LoginScreenProps) {
       } else if (code === 'auth/weak-password') {
         message = '비밀번호가 너무 약합니다. 6자 이상 입력해주세요.';
       }
-      Alert.alert(isLoginMode ? '로그인 실패' : '회원가입 실패', message);
+      showAlert({ title: isLoginMode ? '로그인 실패' : '회원가입 실패', message });
     } finally {
       setLoading(false);
     }
@@ -94,7 +95,7 @@ export default function LoginScreen({ onLoginSuccess }: LoginScreenProps) {
       const response = await GoogleSignin.signIn();
       const idToken = response.data?.idToken;
       if (!idToken) {
-        Alert.alert('Google 로그인 실패', '인증 토큰을 받지 못했습니다.');
+        showAlert({ title: 'Google 로그인 실패', message: '인증 토큰을 받지 못했습니다.' });
         return;
       }
       await signInWithGoogle(idToken);
@@ -106,7 +107,7 @@ export default function LoginScreen({ onLoginSuccess }: LoginScreenProps) {
       } else if (firebaseErr?.code === statusCodes.IN_PROGRESS) {
         // 이미 진행 중
       } else {
-        Alert.alert('Google 로그인 실패', firebaseErr?.message || '오류가 발생했습니다.');
+        showAlert({ title: 'Google 로그인 실패', message: firebaseErr?.message || '오류가 발생했습니다.' });
       }
     } finally {
       setLoading(false);

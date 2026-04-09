@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { COLORS } from '../constants/theme';
+import { useAlert } from '../contexts/AlertContext';
 import { usePremium } from '../contexts/PremiumContext';
 import { getOfferings, PurchaseCancelledError } from '../services/purchaseService';
 import { RootStackParamList } from '../types';
@@ -23,6 +24,7 @@ const BENEFITS = [
 
 export default function SubscriptionScreen() {
   const navigation = useNavigation<Nav>();
+  const { showAlert } = useAlert();
   const { isPremium, purchase, restore } = usePremium();
   const [selectedPlan, setSelectedPlan] = useState<Plan>('yearly');
   const [loading, setLoading] = useState(false);
@@ -53,13 +55,13 @@ export default function SubscriptionScreen() {
     try {
       const success = await purchase(selectedPlan);
       if (success) {
-        Alert.alert('구독 완료', '프리미엄이 활성화되었어요!', [
+        showAlert({ title: '구독 완료', message: '프리미엄이 활성화되었어요!', buttons: [
           { text: '확인', onPress: () => navigation.goBack() },
-        ]);
+        ] });
       }
     } catch (err) {
       if (err instanceof PurchaseCancelledError) return;
-      Alert.alert('오류', '구매 중 문제가 발생했어요. 다시 시도해주세요.');
+      showAlert({ title: '오류', message: '구매 중 문제가 발생했어요. 다시 시도해주세요.' });
     } finally {
       setLoading(false);
     }
@@ -70,14 +72,14 @@ export default function SubscriptionScreen() {
     try {
       const success = await restore();
       if (success) {
-        Alert.alert('복원 완료', '프리미엄이 복원되었어요!', [
+        showAlert({ title: '복원 완료', message: '프리미엄이 복원되었어요!', buttons: [
           { text: '확인', onPress: () => navigation.goBack() },
-        ]);
+        ] });
       } else {
-        Alert.alert('복원 실패', '복원할 구매 내역이 없어요.');
+        showAlert({ title: '복원 실패', message: '복원할 구매 내역이 없어요.' });
       }
     } catch {
-      Alert.alert('오류', '복원 중 문제가 발생했어요.');
+      showAlert({ title: '오류', message: '복원 중 문제가 발생했어요.' });
     } finally {
       setLoading(false);
     }
