@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "764104085646",
+    "project_id": "dokbaek-diary",
+    "storage_bucket": "dokbaek-diary.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:764104085646:android:e3af082c2bd9cf9096b9df",
+        "android_client_info": {
+          "package_name": "com.oceancode.dokbaekdiary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "764104085646-176u97m07sbpmf3g3mlcl32hnkves4fj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.oceancode.dokbaekdiary",
+            "certificate_hash": "4f79f449bb8722d0c6fa6a4e93aee076a0b5ee24"
+          }
+        },
+        {
+          "client_id": "764104085646-2qnlq0almtjou2d74ct30s0milc1qug9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.oceancode.dokbaekdiary",
+            "certificate_hash": "726efda01b7dd9e005afd564027eea405e537e77"
+          }
+        },
+        {
+          "client_id": "764104085646-72tjf87knalqjc479tbfgme1mo0lf4bb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.oceancode.dokbaekdiary",
+            "certificate_hash": "12c279dc3d2a87777bbcb45d575838b7e7fd2df2"
+          }
+        },
+        {
+          "client_id": "764104085646-5suht5pqnlk83ehhtipkunjateoqfuph.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWTbekq2TKhkVzQH3WBdETwGzzL7J58eQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "764104085646-5suht5pqnlk83ehhtipkunjateoqfuph.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
