@@ -17,35 +17,23 @@
         "buildType": "apk"
       },
       "env": {
-        "ADMOB_APP_ID": "ca-app-pub-2394800264580446~4307672675",
-        "ADMOB_INTERSTITIAL_ID": "ca-app-pub-2394800264580446/8470278968",
-        "FIREBASE_API_KEY": "AIzaSyAxbtlFyOhfxkC7-GHs6YGR0L0MaDU3FU0",
         "FIREBASE_AUTH_DOMAIN": "dokbaek-diary.firebaseapp.com",
         "FIREBASE_PROJECT_ID": "dokbaek-diary",
         "FIREBASE_STORAGE_BUCKET": "dokbaek-diary.firebasestorage.app",
         "FIREBASE_MESSAGING_SENDER_ID": "764104085646",
         "FIREBASE_APP_ID": "1:764104085646:web:0223d2059b61c8b896b9df",
-        "GOOGLE_WEB_CLIENT_ID": "764104085646-5suht5pqnlk83ehhtipkunjateoqfuph.apps.googleusercontent.com",
-        "GOOGLE_ANDROID_CLIENT_ID": "764104085646-176u97m07sbpmf3g3mlcl32hnkves4fj.apps.googleusercontent.com",
-        "FUNCTIONS_BASE_URL": "https://asia-northeast3-sogonsogon-1ea0f.cloudfunctions.net",
-        "REVENUECAT_API_KEY": "goog_zaBZILgJDJICwMUHqqaXcmIyOSg"
+        "FUNCTIONS_BASE_URL": "https://asia-northeast3-sogonsogon-1ea0f.cloudfunctions.net"
       }
     },
     "production": {
       "channel": "production",
       "env": {
-        "ADMOB_APP_ID": "ca-app-pub-2394800264580446~4307672675",
-        "ADMOB_INTERSTITIAL_ID": "ca-app-pub-2394800264580446/8470278968",
-        "FIREBASE_API_KEY": "AIzaSyAxbtlFyOhfxkC7-GHs6YGR0L0MaDU3FU0",
         "FIREBASE_AUTH_DOMAIN": "dokbaek-diary.firebaseapp.com",
         "FIREBASE_PROJECT_ID": "dokbaek-diary",
         "FIREBASE_STORAGE_BUCKET": "dokbaek-diary.firebasestorage.app",
         "FIREBASE_MESSAGING_SENDER_ID": "764104085646",
         "FIREBASE_APP_ID": "1:764104085646:web:0223d2059b61c8b896b9df",
-        "GOOGLE_WEB_CLIENT_ID": "764104085646-5suht5pqnlk83ehhtipkunjateoqfuph.apps.googleusercontent.com",
-        "GOOGLE_ANDROID_CLIENT_ID": "764104085646-176u97m07sbpmf3g3mlcl32hnkves4fj.apps.googleusercontent.com",
-        "FUNCTIONS_BASE_URL": "https://asia-northeast3-sogonsogon-1ea0f.cloudfunctions.net",
-        "REVENUECAT_API_KEY": "goog_zaBZILgJDJICwMUHqqaXcmIyOSg"
+        "FUNCTIONS_BASE_URL": "https://asia-northeast3-sogonsogon-1ea0f.cloudfunctions.net"
       }
     }
   }

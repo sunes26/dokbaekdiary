@@ -38,10 +38,14 @@ functions/.env
 # typescript
 *.tsbuildinfo
 
-# Firebase config (iOS only - Android needs to be included for EAS Build)
-# google-services.json
+# Firebase config
+google-services.json
 GoogleService-Info.plist
 
 # generated native folders
 /ios
 /android
+
+# Firebase functions build output
+functions/lib/
+functions/node_modules/

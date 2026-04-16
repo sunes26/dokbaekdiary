@@ -21,7 +21,7 @@ module.exports = {
     },
     android: {
       package: 'com.oceancode.dokbaekdiary',
-      versionCode: 2,
+      versionCode: 3,
       googleServicesFile: process.env.GOOGLE_SERVICES_JSON || './google-services.json',
       adaptiveIcon: {
         backgroundColor: '#F2EDE7',

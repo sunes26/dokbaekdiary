@@ -1,0 +1,28 @@
+export const API_CONFIG = {
+  DEFAULT_MODEL: 'gpt-4o-mini',
+  ADVANCED_MODEL: 'gpt-4o',
+  DIARY_MAX_TOKENS: 1024,
+  REPORT_MAX_TOKENS: 800,
+  STT_TIMEOUT_MS: 30_000,
+  DIARY_GENERATION_TIMEOUT_MS: 30_000,
+} as const;
+
+export const RECORDING_CONFIG = {
+  MAX_DURATION_SECONDS: 120,
+} as const;
+
+export const SEARCH_CONFIG = {
+  MIN_QUERY_LENGTH: 2,
+  DEBOUNCE_MS: 300,
+  RESULTS_LIMIT: 50,
+} as const;
+
+export const PAGINATION_CONFIG = {
+  PAGE_SIZE: 20,
+} as const;
+
+export const EMOTION_ANALYSIS_CONFIG = {
+  RECENT_DIARY_COUNT: 7,
+  MIN_DIARIES_FOR_INSIGHTS: 5,
+  MIN_DIARIES_FOR_PROFILE: 3,
+} as const;
